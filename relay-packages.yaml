@@ -1,0 +1,21 @@
+---
+include: relay-services.yaml  # we can only use one include so take note this is a chain of includes
+contents:
+  packages:
+    # This one metapackage provides busybox, apk, musl-utils, and OpenRC among others
+    - alpine-base
+    # Relay EFI config overlay package
+    - relay-init
+    # Tor relay main workload packages
+    - ca-certificates
+    - libcap-setcap
+    - nginx
+    - nginx-openrc
+    - prometheus-node-exporter
+    - prometheus-node-exporter-openrc
+    - rng-tools
+    - rng-tools-openrc
+    - tor
+    - tor-openrc
+    - tzdata
+    - util-linux

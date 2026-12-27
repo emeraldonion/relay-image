@@ -1,0 +1,93 @@
+---
+include: relay-accounts.yaml  # we can only use one include so take note this is a chain of includes
+# This is where we configure which services that OpenRC will
+# start, and which runlevels they will be started at
+paths:
+  # Services: sysinit
+  - path: /etc/runlevels/sysinit/devfs
+    type: symlink
+    source: ../../init.d/devfs
+    permissions: 0o755  # extremely important otherwise apko clobbers the permissions of the dest file
+  - path: /etc/runlevels/sysinit/dmesg
+    type: symlink
+    source: ../../init.d/dmesg
+    permissions: 0o755
+  - path: /etc/runlevels/sysinit/mdev
+    type: symlink
+    source: ../../init.d/mdev
+    permissions: 0o755
+  - path: /etc/runlevels/sysinit/hwdrivers
+    type: symlink
+    source: ../../init.d/hwdrivers
+    permissions: 0o755
+  # Services: boot
+  - path: /etc/runlevels/boot/bootmisc
+    type: symlink
+    source: ../../init.d/bootmisc
+    permissions: 0o755
+  - path: /etc/runlevels/boot/hostname
+    type: symlink
+    source: ../../init.d/hostname
+    permissions: 0o755
+  - path: /etc/runlevels/boot/hwclock
+    type: symlink
+    source: ../../init.d/hwclock
+    permissions: 0o755
+  - path: /etc/runlevels/boot/klogd
+    type: symlink
+    source: ../../init.d/klogd
+    permissions: 0o755
+  - path: /etc/runlevels/boot/networking
+    type: symlink
+    source: ../../init.d/networking
+    permissions: 0o755
+  - path: /etc/runlevels/boot/rngd
+    type: symlink
+    source: ../../init.d/rngd
+    permissions: 0o755
+  - path: /etc/runlevels/boot/sysctl
+    type: symlink
+    source: ../../init.d/sysctl
+    permissions: 0o755
+  - path: /etc/runlevels/boot/syslog
+    type: symlink
+    source: ../../init.d/syslog
+    permissions: 0o755
+  - path: /etc/runlevels/boot/nftables
+    type: symlink
+    source: ../../init.d/nftables
+    permissions: 0o755
+  - path: /etc/runlevels/boot/relay-init
+    type: symlink
+    source: ../../init.d/relay-init
+    permissions: 0o755
+  # Services: shutdown
+  - path: /etc/runlevels/shutdown/killprocs
+    type: symlink
+    source: ../../init.d/killprocs
+    permissions: 0o755
+  - path: /etc/runlevels/shutdown/mount-ro
+    type: symlink
+    source: ../../init.d/mount-ro
+    permissions: 0o755
+  # Services: default
+  - path: /etc/runlevels/default/acpid
+    type: symlink
+    source: ../../init.d/acpid
+    permissions: 0o755
+  - path: /etc/runlevels/default/crond
+    type: symlink
+    source: ../../init.d/crond
+    permissions: 0o755
+  - path: /etc/runlevels/default/local
+    type: symlink
+    source: ../../init.d/local
+    permissions: 0o755
+  - path: /etc/runlevels/default/ntpd
+    type: symlink
+    source: ../../init.d/ntpd
+    permissions: 0o755
+  - path: /etc/runlevels/default/tor
+    type: symlink
+    source: ../../init.d/tor
+    permissions: 0o755

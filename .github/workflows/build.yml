@@ -1,0 +1,81 @@
+---
+name: Build Emerald Onion relay image
+
+on:
+  workflow_dispatch:
+  push:
+
+permissions:
+  contents: write
+
+jobs:
+  build_image:
+    name: Build Emerald Onion relay image
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Configure build name based on current date
+        run: |
+          echo "BUILDNAME=emeraldonion-$(date +%Y%m%d-%H%M)" >> "$GITHUB_ENV"
+
+      - name: Fetch sops
+        run: |
+          VERSION=$(curl -s https://api.github.com/repos/getsops/sops/releases/latest \
+            | jq -r .tag_name)
+          curl -sL "https://github.com/getsops/sops/releases/download/${VERSION}/sops-${VERSION}.linux.amd64" -o sops
+          sudo mv -v sops /usr/local/bin/sops
+          sudo chmod +x /usr/local/bin/sops
+
+      - name: Decrypt Secure Boot signing keys with sops
+        working-directory: keys
+        run: |
+          sops -d db-priv.pem.age > db-priv.pem
+          sops -d pk-priv.key.age > pk-priv.key
+        env:
+          SOPS_AGE_KEY: ${{ secrets.SOPS_AGE_KEY }}  # Import age key so we can sign the package
+
+      - name: Download built relay-kernel from build repo
+        run: bash scripts/kernel.sh
+
+      # ADR: Use Wolfi here as it ships faster apko updates
+      - name: Build initramfs
+        run: |
+          podman run --privileged --rm -it -e BUILDNAME -v "$(pwd):/opt" --workdir /opt cgr.dev/chainguard/wolfi-base \
+          sh -c \
+          'apk --no-cache add apko cpio systemd-ukify zstd && \
+          sh /opt/scripts/initramfs.sh'
+
+      # ADR: Use Alpine here as it ships sloci-image
+      - name: Generate CycloneDX SBOM
+        run: |
+          podman run --privileged --rm -it -e BUILDNAME -v "$(pwd):/opt" --workdir /opt docker.io/library/alpine \
+          sh -c \
+          'apk --no-cache add cpio fakeroot sloci-image syft && \
+          sh /opt/scripts/sbom.sh'
+
+      - name: Build UKI
+        run: |
+          podman run --privileged --rm -it -e BUILDNAME -v "$(pwd):/opt" --workdir /opt docker.io/library/alpine \
+          sh -c \
+          'apk --no-cache add apko sbsigntool ukify && \
+          sh /opt/scripts/uki.sh'
+
+      # ADR: Use Fedora here as it ships virt-firmware
+      - name: Build blank vars store
+        run: |
+          podman run --rm -it -e BUILDNAME -v "$(pwd):/opt" --workdir /opt registry.fedoraproject.org/fedora \
+          sh -c \
+          'dnf install -y python3-virt-firmware && \
+          sh /opt/scripts/efivars.sh'
+
+      - name: Push image as a GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ env.BUILDNAME }}
+          name: Release ${{ env.BUILDNAME }}
+          files: |
+            output/relay-*_sbom.json
+            output/relay-*_uki.efi
+            output/relay-*_vars.json
