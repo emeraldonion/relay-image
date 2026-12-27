@@ -18,7 +18,7 @@ jobs:
 
       - name: Configure build name based on current date
         run: |
-          echo "BUILDNAME=emeraldonion-$(date +%Y%m%d-%H%M)" >> "$GITHUB_ENV"
+          echo "BUILDNAME=relay-$(date +%Y%m%d-%H%M)" >> "$GITHUB_ENV"
 
       - name: Fetch sops
         run: |
