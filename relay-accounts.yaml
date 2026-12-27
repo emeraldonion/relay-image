@@ -27,5 +27,5 @@ accounts:
       uid: 508
       shell: /sbin/nologin
     - username: tor
-      gid: 555
+      uid: 555
       shell: /sbin/nologin
