@@ -53,9 +53,6 @@ paths:
     type: symlink
     source: ../../init.d/syslog
     permissions: 0o755
-  - path: /etc/runlevels/boot/nftables
-    type: symlink
-    source: ../../init.d/nftables
     permissions: 0o755
   - path: /etc/runlevels/boot/relay-init
     type: symlink
