@@ -13,6 +13,8 @@ accounts:
       gid: 508
     - groupname: tor
       gid: 555
+    - groupname: nginx
+      gid: 556
   users:  # copied from /etc/passwd
     - username: klogd
       uid: 502
@@ -28,4 +30,7 @@ accounts:
       shell: /sbin/nologin
     - username: tor
       uid: 555
+      shell: /sbin/nologin
+    - username: nginx
+      uid: 556
       shell: /sbin/nologin
