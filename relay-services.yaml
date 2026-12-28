@@ -82,9 +82,11 @@ paths:
   - path: /etc/runlevels/default/nginx
     type: symlink
     source: ../../init.d/nginx
+    permissions: 0o755
   - path: /etc/runlevels/default/node-exporter
     type: symlink
     source: ../../init.d/node-exporter
+    permissions: 0o755
   - path: /etc/runlevels/default/ntpd
     type: symlink
     source: ../../init.d/ntpd
