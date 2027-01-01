@@ -12,14 +12,14 @@ trap 'rm -rf "${extract_tmp}" "${oci_tmp}"' EXIT
 echo "Extracted cpio dir:" "${extract_tmp}"
 echo "OCI dir:" "${oci_tmp}"
 
-# Extract cpio initramfs (using fakeroot so we don't fail with mknod errors)
-fakeroot -- cpio -idmv -D "${extract_tmp}" < "output/${BUILDNAME}_initramfs"
+# Extract cpio initramfs
+zstd -dc output/initrd | cpio -idmv -D "${extract_tmp}"
 
 # Repack cpio as an OCI container
 # (generates better results when we feed an OCI to Syft rather than a raw directory tree)
 (
     cd ${oci_tmp}
-    sloci-image --entrypoint /sbin/init "${extract_tmp}" "oci:${BUILDNAME}"
+    sloci-image --entrypoint /usr/bin/relay-keys "${extract_tmp}" "oci:${BUILDNAME}"
 )
 
 # Feed OCI to Syft to generate a CycloneDX SBOM

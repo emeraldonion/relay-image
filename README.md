@@ -2,6 +2,15 @@
 
 This repository houses the image builder for [Emerald Onion](https://emeraldonion.org/)'s Tor relay images.
 
-It builds UKI images based that are ready-to use by injecting Tor's relay identity keys at runtime using EFI variables, which are read by the [relay-init](https://code.disobey.net/EmeraldOnion/relay-init) service.
+One image for relays and onion services. [relay-keys](https://code.disobey.net/EmeraldOnion/relay-keys) is init and gets the Tor keys over SEV-SNP attestation.
+
+```
+echo '<host:port> <server public key>' > root/etc/relay-keys
+./build.sh
+```
+
+Use `RELAY_KEYS=/path/to/relay-keys ./build.sh` to build with a local checkout.
+
+`output/initrd` is reproducible. `files.txt` is everything that goes in it, `root/` is our config, Alpine packages are pinned in `flake.nix`.
 
 Each release is accompanied by a CycloneDX based SBOM, published alongside the image as a release artefact.

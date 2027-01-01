@@ -4,9 +4,9 @@ set -euo pipefail
 # Build initramfs and kernel into UKI
 ukify build \
     --output "output/${BUILDNAME}_uki.efi" \
-    --cmdline "rdinit=/sbin/init" \
+    --cmdline "rdinit=/usr/bin/relay-keys lockdown=confidentiality" \
     --linux "output/vmlinux" \
-    --initrd "output/${BUILDNAME}_initramfs.zst" \
+    --initrd "output/initrd" \
     --secureboot-private-key="keys/db-priv.pem" \
     --secureboot-certificate="keys/db-cert.pem" \
     --sign-kernel

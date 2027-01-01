@@ -1,0 +1,44 @@
+{
+  "nodes": {
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1796288735,
+        "narHash": "sha256-T8KUB70oTLD9fjeCP0yS2gNVD4FiVTParnFUtZy42oI=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "dd3cfcafd3168dacca0c76edcb40f60247041ade",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "26.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "relay-keys": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798839152,
+        "narHash": "sha256-jH6ghgPAUDeacp+6i3QLJTQBjQcX4fTznWRJpv3VYHY=",
+        "ref": "refs/heads/main",
+        "rev": "e7adc1012c833b426ff4a1af17188cc2fe5030eb",
+        "revCount": 4,
+        "type": "git",
+        "url": "https://code.disobey.net/EmeraldOnion/relay-keys"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://code.disobey.net/EmeraldOnion/relay-keys"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixpkgs": "nixpkgs",
+        "relay-keys": "relay-keys"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
