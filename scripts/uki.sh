@@ -4,7 +4,7 @@ set -euo pipefail
 # Build initramfs and kernel into UKI
 ukify build \
     --output "output/${BUILDNAME}_uki.efi" \
-    --cmdline "rdinit=/usr/bin/relay-keys lockdown=confidentiality" \
+    --cmdline "rdinit=/usr/bin/relay-keys acpi=off lockdown=confidentiality" \
     --linux "output/vmlinux" \
     --initrd "output/initrd" \
     --secureboot-private-key="keys/db-priv.pem" \
